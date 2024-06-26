@@ -1,1 +1,5 @@
-Welcome to the mqtt-collector wiki!
+Wiki zum SENEC-Collector:
+
+- [[Konfiguration über Umgebungsvariablen|Konfiguration]]
+
+
