@@ -1,3 +1,5 @@
+(gültig ab Version `v0.2`, bislang nicht veröffentlicht, nur als Entwicklerversion verfügbar)
+
 # Konfiguration über Umgebungsvariablen
 
 SOLECTRUS wird über Umgebungsvariablen konfiguriert. Diese stehen in der Datei `.env` im gleichen Verzeichnis wie die `docker-compose.yml`. Jeder Container hat seine eigenen Variablen, mache Variablen werden von verschiedenen Containern benutzt.
