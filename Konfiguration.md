@@ -1,4 +1,4 @@
-(gültig ab Version `v0.2`, bislang nicht veröffentlicht, nur als Entwicklerversion verfügbar)
+(gültig ab Version `v0.2.0`)
 
 # Konfiguration über Umgebungsvariablen
 
