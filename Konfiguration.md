@@ -1,5 +1,3 @@
-(gültig ab Version `v0.2.0`)
-
 # Konfiguration über Umgebungsvariablen
 
 SOLECTRUS wird über Umgebungsvariablen konfiguriert. Diese stehen in der Datei `.env` im gleichen Verzeichnis wie die `compose.yml`. Jeder Container hat seine eigenen Variablen, mache Variablen werden von verschiedenen Containern benutzt.
@@ -8,7 +6,7 @@ Es ist zu beachten, dass die Umgebungsvariablen nicht nur in der `.env` definier
 
 Nach einer Bearbeitung von `.env` oder `compose.yml` müssen die Container neu erstellt werden, um die Änderungen zu übernehmen. Dies geschieht mit dem Befehl `docker compose up -d` (bei älteren Docker-Versionen `docker-compose up -d`, also mit Bindestrich).
 
-Es folgt eine Auflistung der für den MQTT-Collector definierten Umgebungsvariablen.
+Es folgt eine Auflistung der für den MQTT-Collector definierten Umgebungsvariablen, gültig ab Version `v0.2.0`.
 
 ## Zugang zum MQTT-Broker
 
