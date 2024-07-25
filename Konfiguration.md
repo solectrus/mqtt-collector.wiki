@@ -111,7 +111,7 @@ Für jedes einzelne Mapping stehen verschiedene Umgebungsvariablen zur Verfügun
 
 - `MAPPING_X_FIELD_NEGATIVE` (optional)
 
-  Name des InfluxDB-Field, in das der Wert geschrieben werden soll, wenn er **negativ** ist. Andernfalls (also wenn er negativ oder `0` ist), wird `0` geschrieben.
+  Name des InfluxDB-Field, in das der Wert geschrieben werden soll, wenn er **negativ** ist. Andernfalls (also wenn er positiv oder `0` ist), wird `0` geschrieben.
 
 - `MAPPING_X_TYPE`
 
