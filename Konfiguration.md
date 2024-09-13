@@ -56,7 +56,6 @@ Es folgt eine Auflistung der für den MQTT-Collector definierten Umgebungsvariab
 
   Token für den Zugriff auf InfluxDB. Dieser Token muss in InfluxDB erstellt werden und die Berechtigung haben, Daten in den angegebenen Bucket zu **schreiben**.
 
-
 ## Abonnieren von MQTT-Nachrichten
 
 Der MQTT-Collector kann Nachrichten von verschiedenen (beliebig vielen) Topics abonnieren, verarbeiten und dann in die InfluxDB schreiben. Dazu werden Zuordnungen ("Mappings") definiert und für jedes Mapping drei Dinge festgelegt:
@@ -117,6 +116,14 @@ Für jedes einzelne Mapping stehen verschiedene Umgebungsvariablen zur Verfügun
 
   Der Datentyp des Feldes. Möglich sind: `integer`, `float`, `string` oder `boolean`.
 
+- `MAPPING_X_MIN` (optional, ab `v0.3.0`)
+
+  Untererer Grenzwert für Messwerte. Wird ein Wert unterhalb dieses Grenzwerts empfangen, wird er ignoriert und **nicht** in die InfluxDB geschrieben. Nützlich für Ausreißer oder offensichtlich fehlerhafte Werte, die sonst die Statistik verfälschen würden.
+
+- `MAPPING_X_MAX` (optional, ab `v0.3.0`)
+
+  Oberer Grenzwert für Messwerte. Wird ein Wert oberhalb dieses Grenzwerts empfangen, wird er ignoriert und **nicht** in die InfluxDB geschrieben. Nützlich für Ausreißer oder offensichtlich fehlerhafte Werte, die sonst die Statistik verfälschen würden.
+
 ### Beispiele
 
 1. Einfaches Mapping. Topic wird abonniert, der erhaltene Wert wird unverändert als Float in die InfluxDB geschrieben:
@@ -145,7 +152,6 @@ MAPPING_1_TYPE=float
 - Falls der empfangene Wert negativ ist (z.B. `-500`): `grid_import_power` wird auf `0` gesetzt, `grid_export_power` auf `500`.
 - Falls der empfangene Wert `0` ist: `grid_import_power` und `grid_export_power` werden beide auf `0` gesetzt.
 
-
 3. Mapping mit einfachem JSON-Payload (Verwendung von `JSON_KEY`):
 
 ```env
@@ -157,7 +163,6 @@ MAPPING_2_TYPE=float
 ```
 
 Aus einem JSON von beispielsweise `{"radiation_level": 90.5, "reactivity": 0.7}` resultiert der Wert `90.5`.
-
 
 4. Mapping mit komplexem JSON-Payload (Verwendung von `JSON_PATH`):
 
@@ -171,7 +176,6 @@ MAPPING_3_TYPE=float
 
 Dies extrahiert den Wert aus einem Payload wie `{"ccp": [1,2,42,3]}`. In diesem Beispiel gibt es den Wert an der Stelle 2 (drittes Element) des Arrays `ccp` zurück, der `42` ist.
 
-
 5. Mapping mit Formel:
 
 ```env
@@ -183,3 +187,16 @@ MAPPING_4_TYPE=float
 ```
 
 Aus einem JSON von z.B. `{"radiation_level": 90.5, "reactivity": 0.7}` entsteht `danger_level` mit `round(0.7 * 90.5) + 42`, also `105`.
+
+6. Mapping mit Grenzwerten:
+
+```env
+MAPPING_0_TOPIC=senec/0/ENERGY/GUI_INVERTER_POWER
+MAPPING_0_MEASUREMENT=PV
+MAPPING_0_FIELD=inverter_power
+MAPPING_0_TYPE=float
+MAPPING_0_MIN=5
+MAPPING_0_MAX=15000
+```
+
+Werte unter `5` oder über `15000` werden ignoriert und nicht in die InfluxDB geschrieben.
