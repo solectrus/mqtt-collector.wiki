@@ -1,4 +1,1 @@
-# Technische Dokumentation
-
-- [[Verwendung für SOLECTRUS|Verwendungszweck]]
-- [[Konfiguration über Umgebungsvariablen|Konfiguration]]
+Umgezogen zu https://docs.solectrus.de/referenz/mqtt-collector/
